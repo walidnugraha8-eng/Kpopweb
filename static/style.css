@@ -1,973 +1,348 @@
-/* =========================================================
-   KPOPVERSE - MAIN CSS
-   RESPONSIVE DESKTOP + TABLET + MOBILE
-========================================================= */
-
-
-/* =========================================================
-   RESET
-========================================================= */
-
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+:root {
+    --bg-gradient: linear-gradient(135deg, #f4f6ff 0%, #eef2ff 45%, #fdf2f8 100%);
+    --nav-bg: rgba(255, 255, 255, 0.78);
+    --card-bg: rgba(255, 255, 255, 0.88);
+    --card-border: rgba(255, 255, 255, 0.95);
+    --primary: #4f46e5;
+    --primary-hover: #4338ca;
+    --accent: #ec4899;
+    --text-main: #0f172a;
+    --text-muted: #64748b;
+    --shadow-soft: 0 10px 30px rgba(15, 23, 42, 0.05);
+    --shadow-hover: 0 20px 40px rgba(79, 70, 229, 0.14);
 }
 
-html {
-    scroll-behavior: smooth;
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
 }
 
 body {
-    font-family: Arial, Helvetica, sans-serif;
-    background: linear-gradient(135deg, #eef8ff, #dff3ff, #f8fbff);
-    color: #172554;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background: var(--bg-gradient);
+    background-attachment: fixed;
+    color: var(--text-main);
     min-height: 100vh;
-    overflow-x: hidden;
-}
-
-a {
-    text-decoration: none;
-}
-
-img {
-    max-width: 100%;
-    display: block;
-}
-
-
-/* =========================================================
-   NAVBAR
-========================================================= */
-
-.navbar {
-    width: 100%;
-    min-height: 70px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 15px 7%;
-    background: linear-gradient(135deg, #2563eb, #0ea5e9);
-    box-shadow: 0 5px 20px rgba(37, 99, 235, 0.20);
-    position: sticky;
-    top: 0;
-    z-index: 1000;
-}
-
-
-/* LOGO */
-
-.logo {
-    color: white;
-    font-size: 25px;
-    font-weight: 800;
-    letter-spacing: 1px;
-    white-space: nowrap;
-}
-
-
-/* NAV LINKS */
-
-.nav-links {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-}
-
-.nav-links a {
-    color: white;
-    font-size: 15px;
-    font-weight: 600;
-    padding: 10px 15px;
-    border-radius: 20px;
-    transition: 0.3s ease;
-}
-
-.nav-links a:hover {
-    background: rgba(255, 255, 255, 0.18);
-    transform: translateY(-2px);
-}
-
-.nav-links a.active {
-    background: white;
-    color: #2563eb;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
-}
-
-
-/* =========================================================
-   GENERAL PAGE HEADER
-========================================================= */
-
-.page-header,
-.member-header {
-    text-align: center;
-    padding: 75px 20px 55px;
-    background: radial-gradient(circle at top left, rgba(14, 165, 233, 0.20), transparent 40%), radial-gradient(circle at bottom right, rgba(37, 99, 235, 0.15), transparent 40%);
-}
-
-.small-title {
-    color: #2563eb;
-    font-size: 13px;
-    font-weight: 800;
-    letter-spacing: 4px;
-    margin-bottom: 12px;
-}
-
-.page-header h1,
-.member-header h1 {
-    color: #172554;
-    font-size: 45px;
-    line-height: 1.2;
-    margin-bottom: 15px;
-    font-weight: 800;
-}
-
-.page-header h1 span,
-.member-header h1 span {
-    color: #0ea5e9;
-}
-
-.page-header p:last-child,
-.member-header p:last-child {
-    color: #475569;
-    font-size: 17px;
-    max-width: 650px;
-    margin: auto;
-    line-height: 1.7;
-}
-
-
-/* =========================================================
-   GROUPS
-========================================================= */
-
-.groups-section {
-    width: 100%;
-    padding: 20px 7% 80px;
-}
-
-.groups-grid {
-    max-width: 1200px;
-    margin: auto;
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 30px;
-}
-
-
-/* GROUP CARD */
-
-.group-card {
-    background: rgba(255, 255, 255, 0.90);
-    border: 1px solid rgba(14, 165, 233, 0.25);
-    border-radius: 25px;
-    overflow: hidden;
-    box-shadow: 0 15px 35px rgba(37, 99, 235, 0.12);
-    transition: 0.35s ease;
-}
-
-.group-card:hover {
-    transform: translateY(-8px);
-    box-shadow: 0 20px 45px rgba(37, 99, 235, 0.20);
-}
-
-
-/* GROUP IMAGE (FULL & TINGGI SERAGAM) */
-
-.group-image {
-    width: 100%;
-    height: 300px;
-    overflow: hidden;
-    background: linear-gradient(135deg, #bfdbfe, #e0f2fe);
-}
-
-.group-image img {
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-    transition: transform 0.5s ease;
-}
-
-.group-card:hover .group-image img {
-    transform: scale(1.05);
-}
-
-
-/* GROUP CONTENT */
-
-.group-content {
-    padding: 25px;
-}
-
-.group-content h2 {
-    color: #172554;
-    font-size: 27px;
-    margin-bottom: 10px;
-}
-
-.group-description {
-    color: #475569;
-    line-height: 1.7;
-    margin-bottom: 20px;
-}
-
-
-/* MEMBERS BOX */
-
-.members-box {
-    background: linear-gradient(135deg, #eff6ff, #e0f2fe);
-    border-left: 4px solid #2563eb;
-    border-radius: 15px;
-    padding: 16px;
-    margin-bottom: 20px;
-}
-
-.members-box h3 {
-    color: #2563eb;
-    font-size: 16px;
-    margin-bottom: 8px;
-}
-
-.members-list {
-    line-height: 1.7;
-    color: #334155;
-}
-
-.member-name {
-    font-weight: 500;
-}
-
-.member-comma {
-    color: #94a3b8;
-}
-
-
-/* EXPLORE BUTTON */
-
-.explore-button {
-    width: 100%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 13px 18px;
-    background: linear-gradient(135deg, #2563eb, #0ea5e9);
-    color: white;
-    border-radius: 14px;
-    font-weight: 700;
-    transition: 0.3s ease;
-}
-
-.explore-button:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 8px 20px rgba(37, 99, 235, 0.25);
-}
-
-.explore-arrow {
-    font-size: 20px;
-}
-
-
-/* =========================================================
-   MEMBERS / IDOLS GRID
-========================================================= */
-
-.group-members-section {
-    padding: 20px 7% 80px;
-}
-
-.idol-grid {
-    max-width: 1200px;
-    margin: auto;
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 25px;
-}
-
-
-/* IDOL CARD */
-
-.idol-card {
-    background: white;
-    border-radius: 22px;
-    overflow: hidden;
-    border: 1px solid rgba(14, 165, 233, 0.20);
-    box-shadow: 0 12px 30px rgba(37, 99, 235, 0.10);
-    transition: 0.3s ease;
-}
-
-.idol-card:hover {
-    transform: translateY(-7px);
-    box-shadow: 0 18px 40px rgba(37, 99, 235, 0.18);
-}
-
-
-/* IDOL IMAGE */
-
-.idol-photo-wrapper {
-    width: 100%;
-    height: 300px;
-    overflow: hidden;
-    background: linear-gradient(135deg, #dbeafe, #e0f2fe);
-}
-
-.idol-image {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: 0.4s ease;
-}
-
-.idol-card:hover .idol-image {
-    transform: scale(1.04);
-}
-
-
-/* IDOL INFO */
-
-.idol-info {
-    padding: 20px;
-}
-
-.idol-info h2 {
-    color: #172554;
-    font-size: 21px;
-    margin-bottom: 5px;
-}
-
-.idol-group {
-    color: #2563eb;
-    font-weight: 700;
-    margin-bottom: 8px;
-}
-
-.idol-position {
-    color: #64748b;
-    font-size: 14px;
-    line-height: 1.5;
-    margin-bottom: 15px;
-}
-
-
-/* PROFILE BUTTON */
-
-.profile-btn {
-    width: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 11px 14px;
-    background: #eff6ff;
-    color: #2563eb;
-    border-radius: 12px;
-    font-weight: 700;
-    transition: 0.3s ease;
-}
-
-.profile-btn:hover {
-    background: #2563eb;
-    color: white;
-}
-
-.profile-arrow {
-    font-size: 18px;
-}
-
-
-/* =========================================================
-   SONGS
-========================================================= */
-
-.songs-section {
-    padding: 20px 7% 80px;
-}
-
-.songs-grid {
-    max-width: 1200px;
-    margin: auto;
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 25px;
-}
-
-
-/* SONG CARD */
-
-.song-card {
-    background: rgba(255, 255, 255, 0.94);
-    border: 1px solid rgba(14, 165, 233, 0.22);
-    border-radius: 22px;
-    overflow: hidden;
-    box-shadow: 0 12px 30px rgba(37, 99, 235, 0.10);
-    transition: 0.3s ease;
-}
-
-.song-card:hover {
-    transform: translateY(-7px);
-    box-shadow: 0 18px 40px rgba(37, 99, 235, 0.18);
-}
-
-
-/* SONG IMAGE */
-
-.song-image-wrapper {
-    width: 100%;
-    height: 240px;
-    background: linear-gradient(135deg, #bfdbfe, #bae6fd);
-    overflow: hidden;
-}
-
-.song-image {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: 0.4s ease;
-}
-
-.song-card:hover .song-image {
-    transform: scale(1.05);
-}
-
-
-/* PLACEHOLDER */
-
-.song-image-placeholder {
-    width: 100%;
-    height: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 70px;
-    color: #2563eb;
-}
-
-
-/* SONG CONTENT */
-
-.song-content {
-    padding: 20px;
-}
-
-.song-content h2 {
-    color: #172554;
-    font-size: 21px;
-    margin-bottom: 7px;
-}
-
-.song-group {
-    color: #2563eb;
-    font-weight: 700;
-    margin-bottom: 3px;
-}
-
-.song-year {
-    color: #64748b;
-    font-size: 14px;
-    margin-bottom: 17px;
-}
-
-
-/* SONG ACTIONS */
-
-.song-actions {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-}
-
-
-/* YOUTUBE */
-
-.youtube-button {
-    flex: 1;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 11px 10px;
-    background: linear-gradient(135deg, #2563eb, #0ea5e9);
-    color: white;
-    border-radius: 12px;
-    font-size: 14px;
-    font-weight: 700;
-    transition: 0.3s ease;
-}
-
-.youtube-button:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 7px 15px rgba(37, 99, 235, 0.20);
-}
-
-
-/* FAVORITE SONG */
-
-.favorite-song-button {
-    width: 43px;
-    height: 43px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: #eff6ff;
-    color: #2563eb;
-    border-radius: 12px;
-    font-size: 22px;
-    transition: 0.3s ease;
-}
-
-.favorite-song-button:hover {
-    background: #2563eb;
-    color: white;
-    transform: scale(1.05);
-}
-
-
-/* =========================================================
-   FAVORITES
-========================================================= */
-
-.favorites-section {
-    width: 100%;
-    padding: 30px 7% 80px;
-}
-
-.favorites-container {
-    max-width: 1200px;
-    margin: auto;
-}
-
-.favorite-section {
-    margin-bottom: 70px;
-}
-
-.favorite-section h2 {
-    text-align: center;
-    color: #172554;
-    font-size: 35px;
-    margin-bottom: 30px;
-}
-
-.favorite-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 25px;
-}
-
-
-/* EMPTY FAVORITE */
-
-.no-favorite {
-    text-align: center;
-    background: rgba(255, 255, 255, 0.85);
-    border-radius: 20px;
-    padding: 45px 20px;
-    border: 1px dashed #93c5fd;
-    color: #64748b;
-}
-
-.no-favorite h3 {
-    color: #172554;
-    margin-bottom: 8px;
-}
-
-
-/* =========================================================
-   BACK BUTTON
-========================================================= */
-
-.back-wrapper {
-    max-width: 1200px;
-    margin: auto;
-    padding: 10px 7% 25px;
-}
-
-.back-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 11px 18px;
-    background: white;
-    color: #2563eb;
-    border: 1px solid #bfdbfe;
-    border-radius: 12px;
-    font-weight: 700;
-    transition: 0.3s ease;
-}
-
-.back-btn:hover {
-    background: #2563eb;
-    color: white;
-}
-
-
-/* =========================================================
-   FOOTER
-========================================================= */
-
-.footer,
-footer {
-    width: 100%;
-    padding: 25px 20px;
-    text-align: center;
-    background: linear-gradient(135deg, #1d4ed8, #0284c7);
-    color: white;
-    margin-top: 40px;
-}
-
-.footer p,
-footer p {
-    font-size: 14px;
-}
-
-
-/* =========================================================
-   HOME
-========================================================= */
-
-.hero {
-    min-height: 75vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    padding: 70px 7%;
-    background: radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0.45), transparent 30%), linear-gradient(135deg, #dbeafe, #bae6fd, #e0f2fe);
-}
-
-.hero-content {
-    max-width: 850px;
-}
-
-.hero h1 {
-    font-size: 55px;
-    color: #172554;
-    margin-bottom: 18px;
-}
-
-.hero h1 span {
-    color: #2563eb;
-}
-
-.hero p {
-    color: #475569;
-    font-size: 18px;
-    line-height: 1.7;
-    margin-bottom: 30px;
-}
-
-
-/* HOME CARDS */
-
-.home-section {
-    padding: 60px 7%;
-}
-
-.home-grid {
-    max-width: 1200px;
-    margin: auto;
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 20px;
-}
-
-.home-card {
-    min-height: 220px;
-    padding: 25px;
-    border-radius: 22px;
-    background: white;
-    border: 1px solid #bfdbfe;
-    box-shadow: 0 12px 30px rgba(37, 99, 235, 0.10);
-    transition: 0.3s ease;
-}
-
-.home-card:hover {
-    transform: translateY(-7px);
-    background: linear-gradient(135deg, #ffffff, #eff6ff);
-}
-
-.home-card-icon {
-    width: 60px;
-    height: 60px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: 18px;
-    background: linear-gradient(135deg, #2563eb, #0ea5e9);
-    color: white;
-    font-size: 28px;
-    margin-bottom: 20px;
-}
-
-.home-card h2 {
-    color: #172554;
-    font-size: 21px;
-    margin-bottom: 10px;
-}
-
-.home-card p {
-    color: #64748b;
     line-height: 1.6;
 }
 
 
-/* =========================================================
-   RESPONSIVE TABLET
-========================================================= */
+/* ================= NAVBAR GLASSMORPHISM ================= */
 
-@media (max-width: 1000px) {
-    .navbar {
-        padding: 14px 5%;
-    }
-    .groups-section,
-    .group-members-section,
-    .songs-section,
-    .favorites-section,
-    .home-section {
-        padding-left: 5%;
-        padding-right: 5%;
-    }
-    .idol-grid {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-    .songs-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-    .home-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
+nav,
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--nav-bg);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.8);
+    padding: 16px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 4px 20px rgba(15, 23, 42, 0.03);
+}
+
+.logo,
+.navbar-brand {
+    font-family: 'Outfit', sans-serif;
+    font-size: 1.55rem;
+    font-weight: 800;
+    background: linear-gradient(135deg, #4f46e5, #ec4899);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-decoration: none;
+    letter-spacing: -0.03em;
+}
+
+.nav-links,
+nav ul {
+    display: flex;
+    gap: 10px;
+    list-style: none;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.nav-links a,
+nav a {
+    text-decoration: none;
+    color: var(--text-main);
+    font-weight: 600;
+    font-size: 0.95rem;
+    padding: 8px 16px;
+    border-radius: 999px;
+    transition: all 0.25s ease;
+}
+
+.nav-links a:hover,
+nav a:hover,
+.nav-links a.active {
+    background: rgba(79, 70, 229, 0.1);
+    color: var(--primary);
 }
 
 
-/* =========================================================
-   RESPONSIVE MOBILE
-========================================================= */
+/* ================= CONTAINER & HEADINGS ================= */
 
-@media (max-width: 700px) {
-    /* NAVBAR */
-    .navbar {
-        min-height: auto;
-        padding: 12px 15px;
-        flex-direction: column;
-        gap: 10px;
-    }
-    .logo {
-        font-size: 22px;
-    }
-    .nav-links {
-        width: 100%;
-        justify-content: center;
-        flex-wrap: wrap;
-        gap: 5px;
-    }
-    .nav-links a {
-        font-size: 13px;
-        padding: 8px 11px;
-    }
-    /* HEADER */
-    .page-header,
-    .member-header {
-        padding: 50px 18px 35px;
-    }
-    .small-title {
-        font-size: 11px;
-        letter-spacing: 3px;
-    }
-    .page-header h1,
-    .member-header h1 {
-        font-size: 32px;
-    }
-    .page-header p:last-child,
-    .member-header p:last-child {
-        font-size: 15px;
-        line-height: 1.6;
-    }
-    /* GROUP */
-    .groups-section {
-        padding: 10px 15px 50px;
-    }
-    .groups-grid {
-        grid-template-columns: 1fr;
-        gap: 20px;
-    }
-    .group-image {
-        height: 240px;
-    }
-    .group-content {
-        padding: 20px;
-    }
-    .group-content h2 {
-        font-size: 24px;
-    }
-    /* IDOLS */
-    .group-members-section {
-        padding: 10px 15px 50px;
-    }
-    .idol-grid {
-        grid-template-columns: 1fr 1fr;
-        gap: 15px;
-    }
-    .idol-photo-wrapper {
-        height: 230px;
-    }
-    .idol-info {
-        padding: 15px;
-    }
-    .idol-info h2 {
-        font-size: 18px;
-    }
-    .idol-group {
-        font-size: 14px;
-    }
-    .idol-position {
-        font-size: 12px;
-    }
-    .profile-btn {
-        font-size: 12px;
-        padding: 10px;
-    }
-    /* SONGS */
-    .songs-section {
-        padding: 10px 15px 50px;
-    }
-    .songs-grid {
-        grid-template-columns: 1fr;
-        gap: 18px;
-    }
-    .song-image-wrapper {
-        height: 250px;
-    }
-    .song-content {
-        padding: 18px;
-    }
-    .song-content h2 {
-        font-size: 20px;
-    }
-    .youtube-button {
-        font-size: 13px;
-    }
-    /* FAVORITES */
-    .favorites-section {
-        padding: 20px 15px 50px;
-    }
-    .favorite-section {
-        margin-bottom: 45px;
-    }
-    .favorite-section h2 {
-        font-size: 27px;
-    }
-    .favorite-grid {
-        grid-template-columns: 1fr;
-    }
-    /* BACK */
-    .back-wrapper {
-        padding: 10px 15px 20px;
-    }
-    /* HOME */
-    .hero {
-        min-height: auto;
-        padding: 65px 20px;
-    }
-    .hero h1 {
-        font-size: 37px;
-    }
-    .hero p {
-        font-size: 16px;
-    }
-    .home-section {
-        padding: 40px 15px;
-    }
-    .home-grid {
-        grid-template-columns: 1fr;
-        gap: 15px;
-    }
-    .home-card {
-        min-height: auto;
-        padding: 22px;
-    }
+.container {
+    max-width: 1220px;
+    margin: 0 auto;
+    padding: 40px 24px 70px;
 }
-
-
-/* =========================================================
-   SMALL PHONE
-========================================================= */
-
-@media (max-width: 420px) {
-    .logo {
-        font-size: 20px;
-    }
-    .nav-links a {
-        font-size: 12px;
-        padding: 7px 9px;
-    }
-    .page-header h1,
-    .member-header h1 {
-        font-size: 28px;
-    }
-    .idol-grid {
-        grid-template-columns: 1fr;
-    }
-    .idol-photo-wrapper {
-        height: 300px;
-    }
-    .song-image-wrapper {
-        height: 230px;
-    }
-    .song-actions {
-        gap: 7px;
-    }
-    .youtube-button {
-        font-size: 12px;
-        padding: 10px 7px;
-    }
-    .favorite-song-button {
-        width: 40px;
-        height: 40px;
-    }
-}
-
-
-/* =========================================================
-   PREVENT TEXT / IMAGE OVERFLOW
-========================================================= */
 
 h1,
 h2,
 h3,
-p,
-a {
-    overflow-wrap: break-word;
+.section-title {
+    font-family: 'Outfit', sans-serif;
+    letter-spacing: -0.02em;
+    color: var(--text-main);
 }
 
-.group-description,
-.members-list,
-.song-content,
-.idol-info {
-    min-width: 0;
+.hero,
+.banner {
+    text-align: center;
+    padding: 56px 24px;
+    margin-bottom: 40px;
+    background: rgba(255, 255, 255, 0.65);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--card-border);
+    border-radius: 28px;
+    box-shadow: var(--shadow-soft);
+}
+
+.hero h1 {
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 800;
+    background: linear-gradient(135deg, #1e1b4b 0%, #4f46e5 55%, #ec4899 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 12px;
+}
+
+.hero p {
+    color: var(--text-muted);
+    max-width: 620px;
+    margin: 0 auto 24px;
+    font-size: 1.05rem;
 }
 
 
-/* =========================================================
-   SMOOTH BUTTON EFFECT
-========================================================= */
+/* ================= GRID & CARDS ================= */
 
-button,
-a {
-    -webkit-tap-highlight-color: transparent;
+.grid,
+.card-grid,
+.groups-grid,
+.idols-grid,
+.songs-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+    gap: 26px;
+    margin-top: 24px;
+}
+
+.card,
+.group-card,
+.idol-card,
+.song-card {
+    background: var(--card-bg);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--card-border);
+    border-radius: 22px;
+    overflow: hidden;
+    box-shadow: var(--shadow-soft);
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.32s ease;
+}
+
+.card:hover,
+.group-card:hover,
+.idol-card:hover,
+.song-card:hover {
+    transform: translateY(-7px);
+    box-shadow: var(--shadow-hover);
 }
 
 
-/* =========================================================
-   MOBILE TOUCH
-========================================================= */
+/* ================= GAMBAR PENUH TANPA TERPOTONG ================= */
 
-@media (hover: none) {
-    .group-card:hover,
-    .idol-card:hover,
-    .song-card:hover,
-    .home-card:hover {
-        transform: none;
+.card img,
+.group-card img,
+.idol-card img,
+.song-card img,
+.card-img {
+    width: 100%;
+    height: 270px;
+    object-fit: contain;
+    background: linear-gradient(180deg, #f8fafc 0%, #eef2ff 100%);
+    padding: 10px;
+    border-bottom: 1px solid rgba(226, 232, 240, 0.6);
+    transition: transform 0.4s ease;
+}
+
+.card:hover img,
+.group-card:hover img,
+.idol-card:hover img,
+.song-card:hover img {
+    transform: scale(1.03);
+}
+
+.card-body,
+.card-content {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.card-body h3,
+.card-content h3 {
+    font-size: 1.22rem;
+    margin-bottom: 6px;
+    color: var(--text-main);
+}
+
+.group-badge,
+.artist-name,
+.subtitle {
+    display: inline-block;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 6px;
+}
+
+.card-body p,
+.card-content p {
+    font-size: 0.92rem;
+    color: var(--text-muted);
+    margin-bottom: 16px;
+    flex-grow: 1;
+}
+
+
+/* ================= TOMBOL & AKSI ================= */
+
+.card-actions,
+.btn-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: auto;
+}
+
+.btn,
+.btn-primary,
+a.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 11px 18px;
+    border-radius: 13px;
+    font-weight: 600;
+    font-size: 0.92rem;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+    color: #ffffff;
+    box-shadow: 0 4px 14px rgba(79, 70, 229, 0.25);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+    flex-grow: 1;
+}
+
+.btn:hover,
+.btn-primary:hover,
+a.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(79, 70, 229, 0.35);
+    opacity: 0.95;
+}
+
+.btn-secondary,
+.btn-outline {
+    background: rgba(79, 70, 229, 0.08);
+    color: var(--primary);
+    box-shadow: none;
+}
+
+.btn-secondary:hover,
+.btn-outline:hover {
+    background: rgba(79, 70, 229, 0.15);
+    box-shadow: none;
+}
+
+
+/* Tombol Favorit (Hati) */
+
+.fav-btn,
+.btn-fav,
+button[type="submit"] {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 42px;
+    height: 42px;
+    padding: 0 12px;
+    border-radius: 13px;
+    border: 1px solid #e2e8f0;
+    background: #ffffff;
+    color: var(--accent);
+    font-size: 1.05rem;
+    cursor: pointer;
+    transition: all 0.22s ease;
+}
+
+.fav-btn:hover,
+.btn-fav:hover,
+button[type="submit"]:hover {
+    background: #fdf2f8;
+    border-color: #fbcfe8;
+    transform: scale(1.06);
+}
+
+
+/* ================= DETAIL IDOL PAGE ================= */
+
+.detail-container,
+.profile-card {
+    background: var(--card-bg);
+    backdrop-filter: blur(14px);
+    border: 1px solid var(--card-border);
+    border-radius: 26px;
+    padding: 32px;
+    box-shadow: var(--shadow-soft);
+    display: grid;
+    grid-template-columns: minmax(260px, 360px) 1fr;
+    gap: 32px;
+    align-items: center;
+}
+
+.detail-container img,
+.profile-card img {
+    width: 100%;
+    max-height: 420px;
+    object-fit: contain;
+    border-radius: 18px;
+    background: linear-gradient(180deg, #f8fafc 0%, #eef2ff 100%);
+    padding: 12px;
+}
+
+@media (max-width: 768px) {
+    .detail-container,
+    .profile-card {
+        grid-template-columns: 1fr;
     }
-    .group-card:hover .group-image img,
-    .idol-card:hover .idol-image,
-    .song-card:hover .song-image {
-        transform: none;
+    nav,
+    .navbar {
+        flex-direction: column;
+        gap: 12px;
     }
 }
